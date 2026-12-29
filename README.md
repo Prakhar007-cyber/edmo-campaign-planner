@@ -115,4 +115,4 @@ resets, launch rules, role access on every planner route, audit entries, both ge
 
 ## How I used AI tools
 
-TODO
+I used AI tools to understand the architecture, choose the right stack, and help write the code. I set the structure and rules, tested the app, and reviewed the code.
