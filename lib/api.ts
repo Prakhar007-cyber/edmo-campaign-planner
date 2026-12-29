@@ -5,7 +5,8 @@ import { AppError } from "@/lib/errors";
 
 type HandlerInput<Params> = { user: User; request: Request; params: Params };
 
-const idParamsSchema = z.record(z.string(), z.uuid());
+// Next.js passes undefined params to routes without an id in the URL.
+const idParamsSchema = z.record(z.string(), z.uuid()).optional();
 
 export function errorResponse(error: unknown): Response {
   if (error instanceof AppError) {

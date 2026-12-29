@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { CHANNELS } from "@/lib/channels";
+import { CHANNEL_INFO, CHANNELS } from "@/lib/channels";
 
 export const FORM_FIELDS = {
   first_name: "First name",
@@ -51,3 +51,14 @@ export type AdContent = z.infer<typeof adSchema>;
 export type LandingPageContent = z.infer<typeof landingPageSchema>;
 export type FormContent = z.infer<typeof formSchema>;
 export type AssetContent = z.infer<typeof assetContentSchema>;
+
+export function getAssetLabel(content: AssetContent): string {
+  switch (content.type) {
+    case "ad":
+      return `${CHANNEL_INFO[content.channel].label} copy`;
+    case "landing_page":
+      return "Landing page";
+    case "form":
+      return "Registration form";
+  }
+}

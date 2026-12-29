@@ -24,7 +24,7 @@ describe("brief API", () => {
       method: "POST",
       body: JSON.stringify({ ...brief, eventDate: "2020-01-01" }),
     });
-    const response = await createCampaignRoute(request, { params: Promise.resolve({}) });
+    const response = await createCampaignRoute(request, { params: Promise.resolve(undefined) });
     expect(response.status).toBe(400);
     expect((await response.json()).issues[0].field).toBe("eventDate");
   });
