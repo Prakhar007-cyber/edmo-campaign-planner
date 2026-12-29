@@ -20,6 +20,7 @@ export function PlanEditor({ campaign, initialOptions }: PlanEditorProps) {
   const [options, setOptions] = useState(initialOptions);
   const [error, setError] = useState("");
   const [approving, setApproving] = useState(false);
+  const [saveStatus, setSaveStatus] = useState("");
   // Saves run one after another, so an older save can never overwrite a newer one.
   const lastSave = useRef<Promise<unknown>>(Promise.resolve());
 
@@ -36,8 +37,12 @@ export function PlanEditor({ campaign, initialOptions }: PlanEditorProps) {
   }
 
   async function saveAndShowError(nextOptions: PlanOption[]) {
-    const result = await save(nextOptions);
+    setSaveStatus("Saving...");
+    const request = save(nextOptions);
+    const result = await request;
     setError(result.ok ? "" : result.message);
+    // Only the newest save may report the final status.
+    if (lastSave.current === request) setSaveStatus(result.ok ? "All changes saved." : "Not saved.");
   }
 
   function changeOption(changed: PlanOption) {
@@ -76,6 +81,9 @@ export function PlanEditor({ campaign, initialOptions }: PlanEditorProps) {
             </Button>
             <p className="text-sm text-muted-foreground">
               {problem ?? "Approving locks the plan and creates the drafts."}
+            </p>
+            <p role="status" className="text-sm text-muted-foreground">
+              {saveStatus}
             </p>
           </div>
         )}
