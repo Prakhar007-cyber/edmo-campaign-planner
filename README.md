@@ -3,7 +3,7 @@
 A marketing user at the fictional Connected University turns an event brief into approved campaigns:
 **Brief → Plan → Drafts → Launch**. People approve every step, and the server enforces every rule.
 
-**Live link:** TODO (add after deploying)
+**Live link:** https://edmo-campaign-planner-inky.vercel.app
 
 ## Demo logins
 
